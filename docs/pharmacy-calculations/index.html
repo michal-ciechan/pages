@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmaceutical calculations practice</title>
+<meta name="claude:search" content="A set of 50 pharmaceutical calculations practice questions for pharmacy students, in ten topics from unit conversions to infusion rates. Type an answer, check it, and open the worked solution. A pink oral syringe fills as answers are marked correct. Also a pharmacy maths quiz, dosage calculation worksheet or revision question bank.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0c14);--ink:light-dark(#2e0a1c,#fbe9f0);--soft:light-dark(#6d4457,#d3a9bb);--head:light-dark(#f58fb0,#7a2146);--med:light-dark(#d92b6a,#ff7fab);--glass:light-dark(#fff,#2a121e);--rod:light-dark(#2e0a1c,#fbe9f0);--line:light-dark(#ecc9d6,#4f2a3b);--tint:light-dark(#fdeef3,#2b1520);--act:light-dark(#1c3fc4,#a9bbff);--onact:light-dark(#fff,#111b4a);--bad:light-dark(#a8160f,#ffaa9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+header,nav,main,footer{padding-inline:max(16px,calc(50vw - 600px))}
+header{background:var(--head);padding-block:clamp(28px,5vw,56px) clamp(32px,5vw,60px);overflow:hidden}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;max-width:16ch;text-wrap:balance}
+header p{margin:0;max-width:60ch}
+.syringe{display:flex;align-items:center;margin-top:clamp(28px,4vw,44px)}
+.tip{flex:none;width:clamp(18px,4vw,44px);height:22px;background:var(--glass);border:3px solid var(--rod);border-right:0;border-radius:5px 0 0 5px}
+.barrel{position:relative;flex:0 1 66%;height:104px;border:3px solid var(--rod);border-radius:10px 4px 4px 10px;background:var(--glass)}
+.med{position:absolute;inset:0 auto 0 0;background:var(--med);border-radius:6px 0 0 6px}
+.plunger{position:absolute;top:0;bottom:0;width:16px;background:var(--rod)}
+.plunger::after{content:"";position:absolute;left:16px;top:50%;width:100vw;height:26px;margin-top:-13px;background:var(--rod);opacity:.28}
+.marks{z-index:1;position:absolute;inset:0 16px 0 0}
+.marks i{position:absolute;bottom:0;width:2px;height:14px;background:var(--rod)}
+.marks i.big{height:28px}
+.marks b{position:absolute;top:6px;font-size:15px;transform:translateX(-50%);background:var(--glass);padding:0 5px;border-radius:4px;line-height:1.3}
+.flange{flex:none;width:12px;height:150px;background:var(--rod);border-radius:4px;position:relative}
+#score{margin-top:20px;font-weight:700;font-size:20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:3px}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px}
+button{cursor:pointer;white-space:nowrap}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 19px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 13px center/6px 6px no-repeat,var(--bg)}
+.scroll button{flex:none}
+.scroll button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:24px}
+.tools label{display:flex;gap:10px;align-items:center}
+section{padding-block:28px 12px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+.tipline{margin:0 0 18px;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+article{background:var(--tint);border-radius:12px;padding:18px}
+article p{margin:0 0 14px}
+article .n{font-weight:700;margin-right:6px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+form input{width:130px;border-color:var(--soft)}
+.unit{margin-right:auto}
+.go{background:var(--act);color:var(--onact);border-color:var(--act);font-weight:700}
+.fb{margin:12px 0 0;font-weight:700}
+.fb:empty{display:none}
+.ok{color:var(--act)}.no{color:var(--bad)}
+details{margin-top:10px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;width:max-content}
+ol{margin:0;padding-left:22px}li{margin-bottom:4px;overflow-wrap:anywhere}
+.ans{margin:8px 0 0!important;font-weight:700}
+#none{padding-block:40px}
+footer{background:var(--head);margin-top:44px;padding-block:28px}
+footer p{margin:0;max-width:70ch}
+</style>
+</head>
+<body>
+<header>
+<h1>Pharmaceutical calculations practice</h1>
+<p>50 questions in ten topics, each with a worked solution. The syringe draws up one mark for every correct answer.</p>
+<div class="syringe" aria-hidden="true"><div class="tip"></div><div class="barrel"><div class="med" id="med"></div><div class="marks" id="marks"></div><div class="plunger" id="plunger"></div></div><div class="flange"></div></div>
+<div id="score" role="status"></div>
+</header>
+<nav aria-label="Topics"><div class="scroll" id="topics"></div></nav>
+<main>
+<div class="tools">
+<label for="show">Show <select id="show"><option value="all">every question</option><option value="todo">not yet correct</option><option value="wrong">wrong answers only</option></select></label>
+<button id="reset" type="button">Clear my answers</button>
+</div>
+<div id="list"></div>
+<p id="none" hidden>No questions match this view. Choose another topic or show every question.</p>
+</main>
+<footer><p>Independent practice questions, not official university material. Doses and product details are for calculation practice only, so use the BNF and product literature for real patients.</p></footer>
+<script id="data">
+const TOPICS=[
+["Unit conversions","1 g = 1,000 mg, 1 mg = 1,000 micrograms, 1 microgram = 1,000 nanograms."],
+["Concentrations","% w/v is grams in 100 mL. % w/w is grams in 100 g. 1 in 1,000 is 1 g in 1,000 mL."],
+["Dilutions","The amount of drug stays the same: C1 × V1 = C2 × V2."],
+["Mixing strengths","Add up the drug from each part, then divide by the total. Alligation gives the ratio quickly."],
+["Doses by weight and surface area","Check whether the dose is per dose or per day before you divide."],
+["Quantities to supply","Work out the total needed, then round up to whole packs where asked."],
+["Formulae and scaling","Scaling factor = quantity needed ÷ quantity in the formula."],
+["Displacement","Base displaced = mass of drug ÷ displacement value. Diluent to add = final volume − displacement volume."],
+["Infusion rates","Keep units consistent: convert micrograms to mg and minutes to hours before the final step."],
+["Moles, renal function and half-life","Moles = mass in g ÷ molecular mass. After n half-lives, the fraction left is 1 ÷ 2ⁿ."]
+];
+// t: topic index, q: question, a: answer, u: unit, e: accepted margin (optional), s: working
+const Q=[
+{t:0,q:"Convert 0.0375 g to milligrams.",a:37.5,u:"mg",s:["1 g = 1,000 mg","0.0375 × 1,000 = 37.5 mg"]},
+{t:0,q:"A digoxin tablet contains 62.5 micrograms. Express this in milligrams.",a:0.0625,u:"mg",s:["1 mg = 1,000 micrograms","62.5 ÷ 1,000 = 0.0625 mg"]},
+{t:0,q:"A solution contains 400 nanograms of drug per mL. How many micrograms are in 25 mL?",a:10,u:"micrograms",s:["400 × 25 = 10,000 nanograms","10,000 ÷ 1,000 = 10 micrograms"]},
+{t:0,q:"For colecalciferol, 10 micrograms is equivalent to 400 units. How many micrograms are in a 20,000 unit capsule?",a:500,u:"micrograms",s:["20,000 ÷ 400 = 50","50 × 10 = 500 micrograms"]},
+{t:0,q:"A patient takes levothyroxine 125 micrograms once daily. How many milligrams do they take in total over 28 days?",a:3.5,u:"mg",s:["125 × 28 = 3,500 micrograms","3,500 ÷ 1,000 = 3.5 mg"]},
+
+{t:1,q:"How many grams of sodium chloride are in 500 mL of sodium chloride 0.9% w/v?",a:4.5,u:"g",s:["0.9% w/v = 0.9 g in 100 mL","0.9 × (500 ÷ 100) = 4.5 g"]},
+{t:1,q:"How many micrograms of adrenaline are in 0.5 mL of a 1 in 1,000 solution?",a:500,u:"micrograms",s:["1 in 1,000 = 1 g in 1,000 mL = 1 mg per mL","0.5 mL contains 0.5 mg","0.5 × 1,000 = 500 micrograms"]},
+{t:1,q:"Express a 1 in 8,000 solution of potassium permanganate as a percentage w/v.",a:0.0125,u:"% w/v",s:["1 g in 8,000 mL","(1 ÷ 8,000) × 100 = 0.0125 g in 100 mL","= 0.0125% w/v"]},
+{t:1,q:"How many milligrams of hydrocortisone are in a 30 g tube of hydrocortisone 1% w/w cream?",a:300,u:"mg",s:["1% w/w = 1 g in 100 g","30 g contains 30 ÷ 100 = 0.3 g","0.3 × 1,000 = 300 mg"]},
+{t:1,q:"25 mg of a drug is dissolved in water and made up to 5 litres. What is the concentration in parts per million (w/v)?",a:5,u:"ppm",s:["1 ppm w/v = 1 g in 1,000,000 mL = 1 mg per litre","25 mg ÷ 5 L = 5 mg per litre = 5 ppm"]},
+
+{t:2,q:"What volume of chlorhexidine 20% w/v solution is needed to make 500 mL of a 0.5% w/v solution?",a:12.5,u:"mL",s:["C1 × V1 = C2 × V2","20 × V1 = 0.5 × 500 = 250","V1 = 250 ÷ 20 = 12.5 mL"]},
+{t:2,q:"50 mL of a 10% w/v solution is diluted to 400 mL. What is the final strength?",a:1.25,u:"% w/v",s:["50 mL of 10% w/v contains 5 g","5 g in 400 mL = (5 ÷ 400) × 100","= 1.25% w/v"]},
+{t:2,q:"How much water must be added to 150 mL of an 8% w/v solution to make it 3% w/v? Assume the volumes are additive.",a:250,u:"mL",s:["Final volume = (8 × 150) ÷ 3 = 400 mL","Water to add = 400 − 150 = 250 mL"]},
+{t:2,q:"A patient will dilute 10 mL of a concentrate to 2 litres to give a 1 in 10,000 solution. What strength should the concentrate be?",a:2,u:"% w/v",s:["1 in 10,000 = 1 g in 10,000 mL","2,000 mL contains 2,000 ÷ 10,000 = 0.2 g","This 0.2 g must be in 10 mL of concentrate","0.2 g in 10 mL = 2 g in 100 mL = 2% w/v"]},
+{t:2,q:"5 mL of a 1 mg/mL stock is diluted to 50 mL. Then 2 mL of that solution is diluted to 100 mL. What is the final concentration?",a:2,u:"micrograms/mL",s:["First dilution: 5 mg in 50 mL = 0.1 mg/mL = 100 micrograms/mL","2 mL of this contains 200 micrograms","200 micrograms in 100 mL = 2 micrograms/mL"]},
+
+{t:3,q:"200 g of a 1% w/w cream is mixed with 300 g of a 2.5% w/w cream of the same drug. What is the final strength?",a:1.9,u:"% w/w",s:["200 g of 1% contains 2 g","300 g of 2.5% contains 7.5 g","Total: 9.5 g in 500 g","(9.5 ÷ 500) × 100 = 1.9% w/w"]},
+{t:3,q:"What volume of 90% v/v alcohol should be mixed with 40% v/v alcohol to make 500 mL of 60% v/v alcohol? Ignore any contraction in volume.",a:200,u:"mL",s:["Parts of 90%: 60 − 40 = 20","Parts of 40%: 90 − 60 = 30","Fraction of 90% = 20 ÷ 50 = 0.4","0.4 × 500 = 200 mL"]},
+{t:3,q:"How many grams of a 5% w/w ointment should be mixed with a drug-free base to make 100 g of a 2% w/w ointment?",a:40,u:"g",s:["100 g of 2% needs 2 g of drug","5% ointment has 5 g of drug in 100 g","(2 ÷ 5) × 100 = 40 g"]},
+{t:3,q:"How many grams of salicylic acid powder must be added to 450 g of a 1% w/w salicylic acid ointment to make it 10% w/w?",a:45,u:"g",s:["Drug already present = 4.5 g. Let x be the grams added","Adding powder also increases the total: (4.5 + x) ÷ (450 + x) = 0.1","4.5 + x = 45 + 0.1x, so 0.9x = 40.5","x = 45 g"]},
+{t:3,q:"Glucose 10% w/v and glucose 2% w/v are mixed to make 1 litre of glucose 5% w/v. What volume of the 10% w/v solution is needed?",a:375,u:"mL",s:["Parts of 10%: 5 − 2 = 3","Parts of 2%: 10 − 5 = 5","(3 ÷ 8) × 1,000 = 375 mL"]},
+
+{t:4,q:"A child weighing 18 kg is prescribed paracetamol 15 mg/kg per dose. The suspension contains 120 mg in 5 mL. What volume is each dose?",a:11.25,u:"mL",s:["18 × 15 = 270 mg per dose","(270 ÷ 120) × 5 = 11.25 mL"]},
+{t:4,q:"A drug is prescribed at 30 mg/kg/day in three equally divided doses for a child weighing 24 kg. How many milligrams is each dose?",a:240,u:"mg",s:["24 × 30 = 720 mg per day","720 ÷ 3 = 240 mg per dose"]},
+{t:4,q:"A patient with a body surface area of 1.8 m² is prescribed a drug at 75 mg/m². What is the dose?",a:135,u:"mg",s:["75 × 1.8 = 135 mg"]},
+{t:4,q:"A patient is 180 cm tall and weighs 80 kg. Use BSA (m²) = √(height in cm × weight in kg ÷ 3,600) to find their dose of a drug given at 60 mg/m².",a:120,u:"mg",s:["180 × 80 = 14,400","14,400 ÷ 3,600 = 4, and √4 = 2 m²","2 × 60 = 120 mg"]},
+{t:4,q:"Gentamicin 5 mg/kg is prescribed for a patient weighing 68 kg. Vials contain 80 mg in 2 mL. What volume is needed for one dose?",a:8.5,u:"mL",s:["68 × 5 = 340 mg","80 mg in 2 mL = 40 mg/mL","340 ÷ 40 = 8.5 mL"]},
+
+{t:5,q:"Prednisolone 30 mg daily is taken for 7 days, then the daily dose is reduced by 5 mg every 3 days until it stops. How many 5 mg tablets are needed?",a:87,u:"tablets",s:["30 mg = 6 tablets a day × 7 days = 42 tablets","Then 5, 4, 3, 2 and 1 tablets a day, each for 3 days","(5 + 4 + 3 + 2 + 1) × 3 = 45 tablets","42 + 45 = 87 tablets"]},
+{t:5,q:"Amoxicillin 500 mg three times daily is prescribed for 7 days. The suspension is 250 mg in 5 mL, in 100 mL bottles. How many bottles should be supplied?",a:3,u:"bottles",s:["Each dose = 10 mL","10 × 3 × 7 = 210 mL","210 ÷ 100 = 2.1, so round up to 3 bottles"]},
+{t:5,q:"An inhaler contains 200 puffs. The patient uses two puffs twice daily. How many days will it last?",a:50,u:"days",s:["2 × 2 = 4 puffs a day","200 ÷ 4 = 50 days"]},
+{t:5,q:"A patient injects 18 units of insulin each morning and 24 units each evening, and primes the pen with 2 units before every injection. Pens hold 3 mL of 100 units/mL. How many pens are needed for 28 days?",a:5,u:"pens",s:["Daily use = 18 + 24 + (2 × 2) = 46 units","46 × 28 = 1,288 units","Each pen holds 3 × 100 = 300 units","1,288 ÷ 300 = 4.29, so round up to 5 pens"]},
+{t:5,q:"Morphine 15 mg every 4 hours is prescribed as an oral solution of 10 mg in 5 mL. What volume is needed for 5 days?",a:225,u:"mL",s:["Each dose = (15 ÷ 10) × 5 = 7.5 mL","Every 4 hours = 6 doses a day","7.5 × 6 × 5 = 225 mL"]},
+
+{t:6,q:"A mixture contains 500 mg of sodium bicarbonate in every 10 mL. How many grams of sodium bicarbonate are needed to make 150 mL?",a:7.5,u:"g",s:["Scaling factor = 150 ÷ 10 = 15","500 mg × 15 = 7,500 mg = 7.5 g"]},
+{t:6,q:"An ointment is made from 3 parts zinc oxide, 2 parts starch and 15 parts base, by weight. How many grams of zinc oxide are needed for 400 g?",a:60,u:"g",s:["Total parts = 3 + 2 + 15 = 20","One part = 400 ÷ 20 = 20 g","3 × 20 = 60 g"]},
+{t:6,q:"A lotion contains 15 g of calamine in every 100 mL. You have 36 g of calamine. What is the largest volume of lotion you can make?",a:240,u:"mL",s:["(36 ÷ 15) × 100 = 240 mL"]},
+{t:6,q:"You need 30 capsules, each containing 12.5 mg of drug and made up to 200 mg with lactose. You prepare enough powder for 33 capsules to allow for losses. How many grams of lactose are needed, to 2 decimal places?",a:6.19,u:"g",e:0.006,s:["Lactose per capsule = 200 − 12.5 = 187.5 mg","187.5 × 33 = 6,187.5 mg","= 6.19 g to 2 decimal places"]},
+{t:6,q:"A formula needs 12 g of glycerol, which has a density of 1.26 g/mL. What volume should be measured, to 2 decimal places?",a:9.52,u:"mL",e:0.006,s:["Volume = mass ÷ density","12 ÷ 1.26 = 9.52 mL to 2 decimal places"]},
+
+{t:7,q:"You are making 10 suppositories in a 1 g mould, each containing 200 mg of a drug with a displacement value of 1.6. How many grams of base are needed? Do not include an overage.",a:8.75,u:"g",s:["Total drug = 10 × 0.2 = 2 g","Base displaced = 2 ÷ 1.6 = 1.25 g","Base needed = 10 − 1.25 = 8.75 g"]},
+{t:7,q:"You are making 6 suppositories in a 2 g mould, each containing 300 mg of a drug with a displacement value of 1.5. How many grams of base are needed? Do not include an overage.",a:10.8,u:"g",s:["Unmedicated base = 6 × 2 = 12 g","Total drug = 6 × 0.3 = 1.8 g","Base displaced = 1.8 ÷ 1.5 = 1.2 g","12 − 1.2 = 10.8 g"]},
+{t:7,q:"A 1 g vial of powder for injection has a displacement volume of 0.8 mL. How much water for injections should be added to give a final volume of 10 mL?",a:9.2,u:"mL",s:["Water to add = final volume − displacement volume","10 − 0.8 = 9.2 mL"]},
+{t:7,q:"A 600 mg vial has a displacement volume of 0.4 mL. You add 3.6 mL of water for injections. What volume contains a 225 mg dose?",a:1.5,u:"mL",s:["Final volume = 3.6 + 0.4 = 4 mL","Concentration = 600 ÷ 4 = 150 mg/mL","225 ÷ 150 = 1.5 mL"]},
+{t:7,q:"Adding 4.6 mL of water to a 500 mg vial gives a solution of exactly 100 mg/mL. What is the displacement volume of the powder?",a:0.4,u:"mL",s:["Final volume = 500 ÷ 100 = 5 mL","Displacement volume = 5 − 4.6 = 0.4 mL"]},
+
+{t:8,q:"One litre of sodium chloride 0.9% is to be infused over 8 hours. What is the rate in mL per hour?",a:125,u:"mL/hour",s:["1,000 ÷ 8 = 125 mL/hour"]},
+{t:8,q:"500 mL is to be infused over 4 hours using a giving set that delivers 20 drops per mL. What is the rate, to the nearest whole drop per minute?",a:42,u:"drops/minute",s:["500 × 20 = 10,000 drops","4 hours = 240 minutes","10,000 ÷ 240 = 41.7, which rounds to 42 drops/minute"]},
+{t:8,q:"Dopamine is prescribed at 5 micrograms/kg/minute for a patient weighing 70 kg. The syringe contains 200 mg in 50 mL. What is the rate in mL per hour?",a:5.25,u:"mL/hour",s:["5 × 70 = 350 micrograms/minute","350 × 60 = 21,000 micrograms/hour = 21 mg/hour","200 mg in 50 mL = 4 mg/mL","21 ÷ 4 = 5.25 mL/hour"]},
+{t:8,q:"A bag contains 500 mg of drug in 250 mL and runs at 30 mL per hour. What dose does the patient receive in mg per minute?",a:1,u:"mg/minute",s:["500 ÷ 250 = 2 mg/mL","2 × 30 = 60 mg/hour","60 ÷ 60 = 1 mg/minute"]},
+{t:8,q:"An infusion of 600 mL runs at 80 mL per hour. How many hours will it take?",a:7.5,u:"hours",s:["600 ÷ 80 = 7.5 hours (7 hours 30 minutes)"]},
+
+{t:9,q:"How many millimoles of sodium are in 1 litre of sodium chloride 0.9% w/v, to the nearest whole number? The molecular mass of NaCl is 58.5.",a:154,u:"mmol",e:0.25,s:["0.9% w/v = 9 g in 1 litre = 9,000 mg","9,000 ÷ 58.5 = 153.8 mmol of NaCl","Each NaCl provides one sodium ion, so 154 mmol"]},
+{t:9,q:"How many grams of potassium chloride provide 20 mmol of potassium? The molecular mass of KCl is 74.5.",a:1.49,u:"g",s:["20 mmol × 74.5 mg per mmol = 1,490 mg","= 1.49 g"]},
+{t:9,q:"4.2 g of sodium bicarbonate is dissolved and made up to 500 mL. What is the concentration in mmol per litre? The molecular mass of NaHCO₃ is 84.",a:100,u:"mmol/L",s:["4.2 ÷ 84 = 0.05 mol = 50 mmol","50 mmol in 0.5 L = 100 mmol/L"]},
+{t:9,q:"Estimate the creatinine clearance of a woman aged 70 who weighs 60 kg, with a serum creatinine of 104 micromol/L. Use CrCl = (140 − age) × weight × 1.04 ÷ serum creatinine.",a:42,u:"mL/minute",s:["140 − 70 = 70","70 × 60 × 1.04 = 4,368","4,368 ÷ 104 = 42 mL/minute"]},
+{t:9,q:"A drug has a plasma concentration of 80 mg/L and a half-life of 6 hours. Assuming first-order elimination and no further doses, what is the concentration after 24 hours?",a:5,u:"mg/L",s:["24 ÷ 6 = 4 half-lives","80 → 40 → 20 → 10 → 5 mg/L"]}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='pharm-calc-v1';
+let st={v:{},r:{},topic:-1,show:'all'};
+const parse=s=>{const m=s.replace(/[,\s]/g,'').match(/^[-+]?(\d+\.?\d*|\.\d+)/);return m?+m[0]:NaN};
+const right=(q,x)=>Math.abs(x-q.a)<=(q.e??Math.abs(q.a)*1e-6);
+$('marks').innerHTML=Array.from({length:51},(_,i)=>`<i class="${i%10?'':'big'}" style="left:${i*2}%"${i%5&&innerWidth<600?' hidden':''}></i>`+(i%10||!i?'':`<b style="left:${i*2}%">${i}</b>`)).join('');
+$('topics').innerHTML=['All topics',...TOPICS.map(t=>t[0])].map((n,i)=>`<button type="button" data-t="${i-1}">${n}</button>`).join('');
+$('list').innerHTML=TOPICS.map((t,ti)=>`<section data-s="${ti}"><h2>${t[0]}</h2><p class="tipline">${t[1]}</p><div class="grid">${Q.map((q,i)=>q.t!==ti?'':`<article id="q${i+1}"><p><span class="n">${i+1}.</span>${q.q}</p><form data-i="${i}"><input id="a${i}" inputmode="decimal" autocomplete="off" aria-label="Answer to question ${i+1} in ${q.u}"><span class="unit">${q.u}</span><button class="go">Check</button></form><p class="fb" id="f${i}" role="status"></p><details><summary>Show working</summary><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="ans">Answer: ${q.a.toLocaleString('en-GB',{maximumFractionDigits:6})} ${q.u}</p></details></article>`).join('')}</div></section>`).join('');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const mark=i=>{const f=$('f'+i),r=st.r[i];f.className='fb '+(r==='ok'?'ok':'no');f.textContent=r==='ok'?'Correct':r==='no'?'Not quite. Try again, or open the working.':r==='nan'?'Type a number first.':''};
+const score=()=>{const v=Object.values(st.r),ok=v.filter(x=>x==='ok').length,no=v.filter(x=>x==='no').length;
+ $('med').style.width=$('plunger').style.left=`calc((100% - 16px) * ${ok/Q.length})`;
+ $('score').textContent=`${ok} of ${Q.length} correct`+(no?`, ${no} to retry`:'')};
+const filter=()=>{let any=0;
+ document.querySelectorAll('section').forEach(s=>{let n=0;s.querySelectorAll('article').forEach(a=>{const r=st.r[a.id.slice(1)-1];
+  const on=(st.topic<0||st.topic==s.dataset.s)&&(st.show==='all'||(st.show==='todo'?r!=='ok':r==='no'));a.hidden=!on;n+=on});s.hidden=!n;any+=n});
+ $('none').hidden=!!any;$('show').value=st.show;
+ document.querySelectorAll('#topics button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==st.topic))};
+const draw=()=>{Q.forEach((q,i)=>{$('a'+i).value=st.v[i]??'';mark(i)});score();filter()};
+$('list').addEventListener('submit',e=>{e.preventDefault();const i=+e.target.dataset.i,x=parse($('a'+i).value);
+ st.r[i]=isNaN(x)?'nan':right(Q[i],x)?'ok':'no';mark(i);score();save()});
+$('list').addEventListener('input',e=>{const i=e.target.id.slice(1);st.v[i]=e.target.value;delete st.r[i];mark(i);score();save()});
+$('topics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.topic=+b.dataset.t;filter();save();
+ if($('list').getBoundingClientRect().top<0)document.querySelector('main').scrollIntoView()});
+$('show').addEventListener('change',e=>{st.show=e.target.value;filter();save()});
+let armed=0;
+$('reset').addEventListener('click',()=>{const b=$('reset');if(!armed){b.textContent='Press again to clear all';armed=setTimeout(()=>{armed=0;b.textContent='Clear my answers'},4000);return}
+ clearTimeout(armed);armed=0;b.textContent='Clear my answers';st.v={};st.r={};document.querySelectorAll('details').forEach(d=>d.open=false);draw();save()});
+const start=d=>{let s=d?.v?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(s?.v)st={...st,...s};draw()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>st);
+draw();
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
